@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Descubra su sistema</title>
+            <link rel="stylesheet" href="Style.CSS">
+    </head>
+    <body>
+        <h1>Proyecto Solum</h1>
+    
+        <h2>Objetivo</h2>
+        <p>El objetivo de esta pagina es ayudar al cliente en armar un sistema de panel solar con el tipo de inversor que necesite a partir de las 3 opciones que tiene el mercado. A esto tambien se le agrega la bateria (Esto dependiendo del inversor que escoga).</p>        
+    
+        <h2>Calcule su Eficiencia</h2>
+        <p>Si quiere conocer el sistema mas conveniente para su hogar, primero debemos hacer es calcular su promedio anual de consumo energetico. Esta informacion se encuentra en la parte de atras de la cuenta de electricidad.</p>
+
+        <h3> Aqui hay una imagen de referencia</h3>
+            <img src="Ejemplo de cuenta enel.png">
+        
+        <h3>Coloque su promedio aqui</h3>
+            <form>
+            <input type="text" id="inputWatts" placeholder="Ej: 3000 W"> 
+            <input type="button" value="Calcular" onclick="calcular()"> 
+            </form>
+        
+        <h2>¿Que inversor necesita?</h2>
+        <p>escoja el tipo de inversor que le interesaria adquirir.</p>
+
+        <h3>Descripcion</h3>
+        <p class="Enegrecer">Sistema On-Grid: Conectado a la red eléctrica. No requiere baterías.</p>
+        <p class="Enegrecer">Sistema Off-Grid: Autónomo e independiente. Requiere banco de baterías.</p>
+        <p class="Enegrecer">Sistema Hibrido: Combina red eléctrica y baterías. La opción más completa.</p>
+        
+        <h3> Escoga el sistema que necesita</h3>
+        <form>
+            <input type="radio" name="inversor" value="Off-Grid" required> Off-Grid <br>
+            <input type="radio" name="inversor" value="On-Grid" required> On-Grid <br>
+            <input type="radio" name="inversor" value="Hibrido" required> Hibrido <br>
+            <input type="submit" value="Seleccionar">
+        </form>
+        
+        <h3>Equipo Recomendado</h3>
+            <div id="resultado"></div>
+
+        <h2>Listado de productos</h2>
+            <ol>
+            <li><a href="Imagenes/Imagenes de paneles/Todos los paneles.html"> Todos los paneles</a></li>
+            <li><a href="Imagenes/Imagenes de Inversores/Todos los Inversores.html"> Todos los inversores</a></li>
+            <li><a href="Imagenes/Imagenes de baterias/Todas las baterias.html"> Todas las baterias</a></li>
+            </ol>
+            <h2>Compañia Relacionada</h2>
+            <a href="https://www.solaryled.cl/tienda-paneles-inversores-y-equipos-fotovoltaicos/" target="_blank"> Empresa Afiliada</a>
+        <script>
+        function calcular(){
+            let watts = parseFloat(document.getElementById("inputWatts").value);
+            if (isNaN(watts) || watts <=0){
+                document.getElementById("resultado").innerHTML = 
+                    "<p style='color:red'>⚠️ Por favor ingrese un número válido </p>";
+            return;
+            }
+            let inversor = Math.ceil(watts * 1.25);
+            let bateria = Math.ceil((watts * 8) / (24 * 0.5 * 0.9));
+            document.getElementById("resultado").innerHTML =
+            "<p><strong>Inversor recomendado: </strong>"+ inversor + "W</p>" +
+            "<p><strong>Bateria Necesaria: </strong>" + bateria + "Ah</p>" ;
+        }
+    </script>
+        </body>
+</html>
